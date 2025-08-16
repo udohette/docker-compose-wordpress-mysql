@@ -3,9 +3,8 @@ version: '3' #Version of YML file
 services:
   # MySQL Service
   db:
-    platform: linux/x86_64
-    image: mysql:5.7
-    container_name: mysql-container
+    image: mariadb:11.4.8
+    container_name: mariadb-container
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: mypassword
@@ -13,7 +12,7 @@ services:
       MYSQL_USER: wordpressuser
       MYSQL_PASSWORD: wordpress
     volumes:
-      - mysql_data:/var/lib/mysql
+      - mariadb_data:/var/lib/mysql
     networks:
       - wordpress_network
     ports:
@@ -38,7 +37,7 @@ services:
       - wordpress_network
 
 volumes:
-  mysql_data:
+  mariadb_data:
   wordpress_data:
 
 networks:
